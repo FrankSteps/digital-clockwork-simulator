@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/a_digital_clockwork/clockwork-1000x.png" alt="A digital clockwork" width="1000">
+  <img src="assets/a_digital_clockwork/digital_clockwork_color_logo.png" alt="A digital clockwork" width="1000">
 </p>
 
 Viddy well, little brother. This project is queer, queer like a clockwork orange!
@@ -84,11 +84,15 @@ sudo apt install g++ libasound2-dev libevdev-dev
 
 ## Build and Run
 
-To compile and run the Digital Clockwork simulator:
+To configure, compile and run the Digital Clockwork simulator:
 
 ```bash
 git clone https://github.com/FrankSteps/digital-clockwork-simulator
 cd digital-clockwork-simulator
+
+sudo usermod -aG input $USER
+newgrp input
+
 make clockwork
 ./builds/digitalClock input/days.week
 ```

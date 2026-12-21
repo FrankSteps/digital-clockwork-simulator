@@ -53,8 +53,8 @@ tests: $(BUILD) $(TEST_BINS)
 $(BUILD)/%test: tests/%test.cpp $(SRC)
 	$(CXX) $(CXXFLAGS) $< $(SRC) -o $@ $(LIBS)
 
-$(BUILD)/555test: tests/555test.cpp $(SRC)
-	$(CXX) $(CXXFLAGS) $< $(SRC) -o $@ $(LIBS)
+$(BUILD)/555test: tests/555test.cpp $(SRC) $(AUDIO_SRC)
+	$(CXX) $(CXXFLAGS) $< $(SRC) $(AUDIO_SRC) -o $@ $(LIBS)
 
 $(BUILD)/keyboardtest: tests/keyboardtest.cpp $(KEYBOARD_SRC)
 	$(CXX) $(CXXFLAGS) $< $(KEYBOARD_SRC) -o $@ $(LIBS)

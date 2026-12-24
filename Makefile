@@ -1,3 +1,7 @@
+#
+# C++
+#
+
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -Iinclude
 LIBS = -lpthread
@@ -71,3 +75,19 @@ $(CLOCK_BIN): $(CLOCK_SRC) $(SRC)
 # CLEAR
 clean:
 	rm -rf $(BUILD)
+
+
+#
+# VERILOG
+#
+
+.PHONY: verilog verilog-run verilog-clean
+
+verilog:
+	$(MAKE) -C verilog
+
+verilog-run:
+	$(MAKE) -C verilog run
+
+verilog-clean:
+	$(MAKE) -C verilog clean

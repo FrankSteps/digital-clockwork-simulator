@@ -1,21 +1,19 @@
 module cd4029 (
-    input wire clk,              // Clock input
-    input wire reset,            // Reset
-    input wire preset_enable,    // Preset Enable
-    input wire up_down,          // HIGH = UP, LOW = DOWN
-    input wire binary_decade,    // HIGH = BINARY, LOW = DECADE (BCD)
-    input wire [3:0] preset_data,// Entradas de dados para preset (J, K, L, M)
-    output reg [3:0] q,          // Saídas (QA, QB, QC, QD)
-    output wire carry_out        // Carry Out para cascatear CIs
+    input wire          clock,          // Clock input
+    input wire          carry_in,       // HIGH = counts
+    input wire          preset_enable,  // Preset Enable (asynchronous)
+    input wire          up_down,        // HIGH = UP, LOW = DOWN
+    input wire          binary_decade,  // HIGH = BINARY, LOW = DECADE (BCD)
+    input wire [3:0]    preset_data,    // Preset data inputs (J, K, L, M)
+    output reg [3:0]    q,              // Outputs (QA, QB, QC, QD)
+    output wire         carry_out       // Carry Out to cascade ICs
 );
 
-    // Controle de Preset (Sincrono) e Contagem
-    always @(posedge clk or posedge reset) begin
-        if (reset) begin
-            q <= 4'b0000;
-        end else if (preset_enable) begin
+    always @(posedge clock or posedge preset_enable) begin
+        if (preset_enable) begin
             q <= preset_data;
-        end else begin
+        end 
+        else if (carry_in) begin
             if (binary_decade) begin
                 if (up_down) begin
                     if (q == 4'b1111) q <= 4'b0000;
@@ -36,8 +34,8 @@ module cd4029 (
         end
     end
 
-    assign carry_out = (binary_decade) ? 
-                       ((up_down) ? (q == 4'b1111) : (q == 4'b0000)) : 
-                       ((up_down) ? (q == 4'b1001) : (q == 4'b0000));
+    assign carry_out = carry_in & ((binary_decade) ?
+                       ((up_down) ? (q == 4'b1111) : (q == 4'b0000)) :
+                       ((up_down) ? (q == 4'b1001) : (q == 4'b0000)));
 
 endmodule

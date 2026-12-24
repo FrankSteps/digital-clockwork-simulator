@@ -15,7 +15,7 @@ class DigitalAlarm {
         Chip4017 cd4017;                                                                                    // day of week indicator
 
         //bool armed = false;                                                                               // alarm armed state
-        bool clockSig = false;                                                                             // alarm ringing state
+        bool clockSig = false;                                                                              // alarm ringing state
         bool meridiem = false;                                                                              //
 
         std::array<bool, 7> weekDays{};                                                                     // simulates the 7 ON/OFF switches (.week file)

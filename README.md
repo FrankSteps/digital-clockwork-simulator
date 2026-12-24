@@ -70,6 +70,7 @@ Only one of these three files is compiled at a time — the Makefile detects the
 
 ```bash
 sudo apt install g++ libasound2-dev libevdev-dev
+sudo dnf install g++ libasound2-dev libevdev-dev
 ```
 
 **Windows:**
@@ -108,6 +109,17 @@ cat /proc/bus/input/devices | grep -A5 -i "keyboard"
 ```
 
 And update the path in `src/keyboard_linux.cpp` accordingly.
+
+## Verilog Port
+
+The project is also described in Verilog (RTL), using Icarus Verilog.
+
+```bash
+make verilog        # compiles everything
+make verilog-run    # runs the top testbench
+```
+
+See [verilog/README.md](verilog/README.md) for details.
 
 ## Project Structure
 
@@ -175,26 +187,8 @@ digital-clockwork-simulator
 │   ├── formulation                  # Mathematical modeling, written in LaTeX
 │   │   ├── mathematical_formulation.pdf
 │   │   └── mathematical_formulation.tex
-│   └── verification                 # Formal proofs of chip behavior, written in Rocq
-│       ├── cd4063
-│       │   └── cd4063.v
-│       ├── cd4071
-│       │   └── cd4071.v
-│       ├── cd4081
-│       │   └── cd4081.v
-│       └── cd4511
-│           └── cd4511.v
-├── verilog
-│   └── rtl                          # Register-transfer level hardware descriptions
-│       └── chips                    # One module per chip, mirrors theory/verification
-│           ├── cd4013.v                
-│           ├── cd4017.v               
-│           ├── cd4029.v               
-│           ├── cd4040.v              
-│           ├── cd4063.v               
-│           ├── cd4071.v               
-│           ├── cd4081.v              
-│           └── cd4511.v             
+│   └── verification                 # ROCQ port (...)
+├── verilog                          # Verilog port (see verilog/README.md)           
 ├── .gitignore                       # Git ignored files configuration
 ├── CONTRIBUTING.md                  # Guidelines for contributing to the project
 ├── LICENSE                          # Project license
